@@ -23,7 +23,7 @@ export default function Hero() {
         </div>
         <div className="flex items-center justify-center gap-2">
           <span className="text-2xl">★★★★★</span>
-          <span className="text-gray-600">4.9/5 basé sur 450+ avis</span>
+          <span className="text-gray-100">4.8/5 basé sur 10 avis</span>
         </div>
       </div>
     </section>
