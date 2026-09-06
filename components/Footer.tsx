@@ -25,9 +25,8 @@ export default function Footer() {
           </div>
           <div>
             <h4 className="font-bold mb-4">Légal</h4>
-            <a href="#" className="text-gray-300 hover:text-white text-sm block mb-2">Conditions générales</a>
-            <a href="#" className="text-gray-300 hover:text-white text-sm block mb-2">Politique de confidentialité</a>
-            <a href="#" className="text-gray-300 hover:text-white text-sm block">Carrières</a>
+            <a href="/legal" className="text-gray-300 hover:text-white text-sm block mb-2">Mentions légales</a>
+            <a href="/privacy" className="text-gray-300 hover:text-white text-sm block mb-2">Politique de confidentialité</a>
           </div>
         </div>
         <div className="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
