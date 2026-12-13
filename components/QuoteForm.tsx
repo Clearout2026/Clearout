@@ -6,13 +6,16 @@ type FormFields = {
   name: string
   email: string
   phone: string
+  address: string
+  npa: string
+  localite: string
   service: string
   description: string
 }
 
 type Errors = Partial<Record<keyof FormFields | 'photos' | 'consent', string>>
 
-const EMPTY: FormFields = { name: '', email: '', phone: '', service: '', description: '' }
+const EMPTY: FormFields = { name: '', email: '', phone: '', address: '', npa: '', localite: '', service: '', description: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX_PHOTOS = 10
 const MAX_PHOTO_MB = 10
@@ -43,6 +46,9 @@ export default function QuoteForm() {
     else if (!EMAIL_RE.test(formData.email.trim())) next.email = 'Adresse email invalide'
     if (!formData.phone.trim()) next.phone = 'Téléphone requis'
     else if (formData.phone.replace(/\D/g, '').length < 9) next.phone = 'Numéro de téléphone invalide'
+    if (!formData.address.trim()) next.address = 'Adresse requise'
+    if (!/^\d{4}$/.test(formData.npa.trim())) next.npa = '4 chiffres requis'
+    if (!formData.localite.trim()) next.localite = 'Localité requise'
     if (!formData.service) next.service = 'Service requis'
     if (!formData.description.trim()) next.description = 'Description requise'
     if (files.length === 0) next.photos = 'Au moins une photo requise'
@@ -148,6 +154,25 @@ export default function QuoteForm() {
             <label htmlFor="phone" className="block mb-2 font-semibold text-gray-800">Téléphone</label>
             <input id="phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={fieldClass('phone')} />
             <ErrorText k="phone" />
+          </div>
+
+          <div className="mb-4">
+            <label htmlFor="address" className="block mb-2 font-semibold text-gray-800">Adresse</label>
+            <input id="address" type="text" name="address" autoComplete="street-address" placeholder="Rue et numéro" value={formData.address} onChange={handleChange} className={fieldClass('address')} />
+            <ErrorText k="address" />
+          </div>
+
+          <div className="mb-4 grid grid-cols-3 gap-3">
+            <div>
+              <label htmlFor="npa" className="block mb-2 font-semibold text-gray-800">NPA</label>
+              <input id="npa" type="text" name="npa" inputMode="numeric" autoComplete="postal-code" maxLength={4} placeholder="1700" value={formData.npa} onChange={handleChange} className={fieldClass('npa')} />
+              <ErrorText k="npa" />
+            </div>
+            <div className="col-span-2">
+              <label htmlFor="localite" className="block mb-2 font-semibold text-gray-800">Localité</label>
+              <input id="localite" type="text" name="localite" autoComplete="address-level2" placeholder="Fribourg" value={formData.localite} onChange={handleChange} className={fieldClass('localite')} />
+              <ErrorText k="localite" />
+            </div>
           </div>
 
           <div className="mb-4">
