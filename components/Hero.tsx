@@ -16,10 +16,6 @@ export default function Hero() {
             Demander mon devis gratuit
           </a>
         </div>
-        <p className="text-base">
-          <span className="text-yellow-300" aria-hidden="true">★★★★★</span>{' '}
-          <span className="font-semibold">4.8/5</span> basé sur 10 avis
-        </p>
       </div>
     </section>
   )
