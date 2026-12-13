@@ -9,7 +9,7 @@ export default function Privacy() {
         <div className="space-y-8 text-gray-700">
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Collecte de données</h2>
-            <p>ClearOut collecte les données suivantes via le formulaire de devis:</p>
+            <p>Issa Débarras collecte les données suivantes via le formulaire de devis:</p>
             <ul className="list-disc pl-6 mt-3 space-y-2">
               <li>Nom complet</li>
               <li>Adresse email</li>

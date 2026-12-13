@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Conditions générales',
-  description: 'Conditions générales de vente et d\'utilisation de ClearOut Sàrl.',
+  description: 'Conditions générales de vente et d\'utilisation de Issa Débarras Sàrl.',
 }
 
 export default function CGU() {
@@ -17,7 +17,7 @@ export default function CGU() {
           <div className="space-y-8 text-gray-700">
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Objet</h2>
-              <p>Les présentes conditions régissent l'utilisation du site ClearOut et les prestations de débarras et de nettoyage proposées par ClearOut Sàrl dans la région de Fribourg et de Suisse romande.</p>
+              <p>Les présentes conditions régissent l'utilisation du site Issa Débarras et les prestations de débarras et de nettoyage proposées par Issa Débarras Sàrl dans la région de Fribourg et de Suisse romande.</p>
             </section>
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Devis</h2>
@@ -31,7 +31,7 @@ export default function CGU() {
             </section>
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Tri et valorisation</h2>
-              <p>ClearOut trie les objets. Ce qui peut être donné ou vendu est valorisé. Le reste est acheminé vers les filières de recyclage ou, en dernier recours, vers une déchetterie autorisée.</p>
+              <p>Issa Débarras trie les objets. Ce qui peut être donné ou vendu est valorisé. Le reste est acheminé vers les filières de recyclage ou, en dernier recours, vers une déchetterie autorisée.</p>
             </section>
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Paiement</h2>
@@ -43,7 +43,7 @@ export default function CGU() {
             </section>
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Responsabilité</h2>
-              <p>ClearOut Sàrl s'engage à exécuter les prestations avec soin. Le client est tenu de signaler avant l'intervention les objets de valeur ou fragiles. ClearOut Sàrl ne peut être tenue responsable des dommages liés à des objets non signalés ou à des informations inexactes transmises.</p>
+              <p>Issa Débarras Sàrl s'engage à exécuter les prestations avec soin. Le client est tenu de signaler avant l'intervention les objets de valeur ou fragiles. Issa Débarras Sàrl ne peut être tenue responsable des dommages liés à des objets non signalés ou à des informations inexactes transmises.</p>
             </section>
             <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Données personnelles</h2>

@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <h4 className="font-bold mb-4">ClearOut</h4>
+            <h4 className="font-bold mb-4">Issa Débarras</h4>
             <p className="text-gray-300 text-sm">Service professionnel de débarras en Suisse romande.</p>
           </div>
           <div>
@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
-          <p>&copy; 2026 ClearOut Sàrl. Tous droits réservés.</p>
+          <p>&copy; 2026 Issa Débarras Sàrl. Tous droits réservés.</p>
         </div>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 {
   "name": "clearout",
   "version": "1.0.0",
-  "description": "ClearOut - Débarras & Nettoyage Professionnel",
+  "description": "Issa Débarras - Débarras & Nettoyage Professionnel",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

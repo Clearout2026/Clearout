@@ -9,7 +9,7 @@ export default function Testimonials() {
     },
     {
       stars: '★★★★★',
-      text: '"J\'avais peur pour mon appartement après le déménagement. ClearOut a tout nettoyé impeccablement en une journée."',
+      text: '"J\'avais peur pour mon appartement après le déménagement. Issa Débarras a tout nettoyé impeccablement en une journée."',
       author: 'Marc L., Genève'
     },
     {

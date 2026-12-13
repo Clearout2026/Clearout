@@ -18,7 +18,7 @@ export default function PaymentWidget() {
         </div>
 
         <p className="text-sm text-gray-700 font-semibold">
-          Nom: ClearOut Sàrl<br/>
+          Nom: Issa Débarras Sàrl<br/>
           Pays: Suisse (CH)
         </p>
 

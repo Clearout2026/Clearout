@@ -11,7 +11,7 @@ export default function About() {
     {
       name: 'Marc L.',
       city: 'Fribourg',
-      text: 'J\'avais peur pour mon appartement après le déménagement. ClearOut a tout nettoyé impeccablement en une journée.'
+      text: 'J\'avais peur pour mon appartement après le déménagement. Issa Débarras a tout nettoyé impeccablement en une journée.'
     },
     {
       name: 'Claire D.',
@@ -26,7 +26,7 @@ export default function About() {
         {/* About paragraph */}
         <div className="text-center mb-16">
           <p className="text-lg text-gray-800 leading-relaxed mb-6">
-            <strong>ClearOut n'est pas une grosse entreprise impersonnelle.</strong> Nous sommes une jeune équipe basée à <strong>Fribourg</strong>, pour qui chaque client est vital. Sans vous, nous ne sommes rien. C'est pourquoi nous donnons 110% à chaque intervention. Vous n'êtes pas un numéro - vous êtes ce qui nous permet de grandir.
+            <strong>Issa Débarras n'est pas une grosse entreprise impersonnelle.</strong> Nous sommes une jeune équipe basée à <strong>Fribourg</strong>, pour qui chaque client est vital. Sans vous, nous ne sommes rien. C'est pourquoi nous donnons 110% à chaque intervention. Vous n'êtes pas un numéro - vous êtes ce qui nous permet de grandir.
           </p>
           <p className="text-base text-green-700 font-semibold">
             Vos avis, vos retours, votre confiance = notre succès. ✓

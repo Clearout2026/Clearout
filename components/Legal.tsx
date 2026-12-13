@@ -9,15 +9,15 @@ export default function Legal() {
         <div className="space-y-8 text-gray-700">
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Entreprise</h2>
-            <p><strong>Raison sociale:</strong> ClearOut Sàrl</p>
+            <p><strong>Raison sociale:</strong> Issa Débarras Sàrl</p>
             <p><strong>Localisation:</strong> Fribourg, Suisse</p>
             <p><strong>Email:</strong> contact.clearout@gmail.com</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Responsabilité</h2>
-            <p>Les informations publiées sur ce site sont fournies à titre informatif. ClearOut Sàrl s'efforce d'assurer l'exactitude des contenus mais ne garantit pas l'absence d'erreurs.</p>
-            <p>ClearOut Sàrl décline toute responsabilité en cas de dommages directs ou indirects résultant de l'utilisation du site.</p>
+            <p>Les informations publiées sur ce site sont fournies à titre informatif. Issa Débarras Sàrl s'efforce d'assurer l'exactitude des contenus mais ne garantit pas l'absence d'erreurs.</p>
+            <p>Issa Débarras Sàrl décline toute responsabilité en cas de dommages directs ou indirects résultant de l'utilisation du site.</p>
           </section>
 
           <section>
@@ -27,7 +27,7 @@ export default function Legal() {
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Modification des conditions</h2>
-            <p>ClearOut Sàrl se réserve le droit de modifier ces mentions légales à tout moment. Les modifications entrent en vigueur dès leur publication.</p>
+            <p>Issa Débarras Sàrl se réserve le droit de modifier ces mentions légales à tout moment. Les modifications entrent en vigueur dès leur publication.</p>
           </section>
 
           <section>

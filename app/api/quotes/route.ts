@@ -23,14 +23,14 @@ export async function POST(request: NextRequest) {
           body: JSON.stringify({
             from: 'onboarding@resend.dev',
             to: data.email,
-            subject: '✓ Votre demande de devis ClearOut',
+            subject: '✓ Votre demande de devis Issa Débarras',
             html: `
               <h2>Bonjour ${data.name},</h2>
               <p>Votre demande de devis a bien été reçue!</p>
               <p><strong>Service:</strong> ${data.service}</p>
               <p><strong>Description:</strong> ${data.description || 'Non spécifié'}</p>
               <p>Nous vous contacterons dans les 24 heures pour confirmer un rendez-vous.</p>
-              <p>Cordialement,<br>Équipe ClearOut</p>
+              <p>Cordialement,<br>Équipe Issa Débarras</p>
             `,
           }),
         })

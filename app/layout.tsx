@@ -3,7 +3,7 @@ import './globals.css'
 import CookieBanner from '@/components/CookieBanner'
 
 const SITE_URL = 'https://clearout-ch.netlify.app'
-const TITLE = 'ClearOut - Débarras & Nettoyage à Fribourg'
+const TITLE = 'Issa Débarras - Débarras & Nettoyage à Fribourg'
 const DESCRIPTION =
   'Débarras de caves, greniers, appartements et meubles à Fribourg. Nettoyage inclus, tri écologique et devis gratuit sous 24h.'
 
@@ -11,19 +11,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: '%s | ClearOut',
+    template: '%s | Issa Débarras',
   },
   description: DESCRIPTION,
-  applicationName: 'ClearOut',
+  applicationName: 'Issa Débarras',
   keywords: ['débarras Fribourg', 'nettoyage cave Fribourg', 'débarras appartement Suisse romande', 'évacuation meubles Fribourg', 'débarras écologique'],
-  authors: [{ name: 'ClearOut Sàrl' }],
+  authors: [{ name: 'Issa Débarras Sàrl' }],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     locale: 'fr_CH',
     url: SITE_URL,
-    siteName: 'ClearOut',
+    siteName: 'Issa Débarras',
     title: TITLE,
     description: DESCRIPTION,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: TITLE }],
