@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import CookieBanner from '@/components/CookieBanner'
 
-const SITE_URL = 'https://clearout-ch.netlify.app'
+const SITE_URL = 'https://issadebarras-ch.netlify.app'
 const TITLE = 'Issa Débarras - Débarras & Nettoyage à Fribourg'
 const DESCRIPTION =
   'Débarras de caves, greniers, appartements et meubles à Fribourg. Nettoyage inclus, tri écologique et devis gratuit sous 24h.'
