@@ -72,7 +72,7 @@ export default function QuoteForm() {
       body.append('consent', 'oui')
       files.forEach((file, index) => body.append(`photo_${index}`, file))
 
-      const response = await fetch('https://formspree.io/f/mjyvrdez', {
+      const response = await fetch('https://formspree.io/f/xrpkqqep', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body,
