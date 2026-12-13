@@ -51,7 +51,7 @@ export default function Privacy() {
               <li>Demander la suppression de vos données</li>
               <li>Obtenir une copie de vos données</li>
             </ul>
-            <p className="mt-3">Contactez <strong>contact.clearout@gmail.com</strong> pour exercer ces droits.</p>
+            <p className="mt-3">Contactez <strong>contact.issadebarras@gmail.com</strong> pour exercer ces droits.</p>
           </section>
 
           <section>
@@ -61,7 +61,7 @@ export default function Privacy() {
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Contact</h2>
-            <p>Pour toute question sur vos données, écrivez à: <strong>contact.clearout@gmail.com</strong></p>
+            <p>Pour toute question sur vos données, écrivez à: <strong>contact.issadebarras@gmail.com</strong></p>
           </section>
 
           <p className="text-sm text-gray-500 mt-8">Dernière mise à jour: décembre 2026</p>

@@ -11,7 +11,7 @@ export default function Legal() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Entreprise</h2>
             <p><strong>Raison sociale:</strong> Issa Débarras Sàrl</p>
             <p><strong>Localisation:</strong> Fribourg, Suisse</p>
-            <p><strong>Email:</strong> contact.clearout@gmail.com</p>
+            <p><strong>Email:</strong> contact.issadebarras@gmail.com</p>
           </section>
 
           <section>

@@ -87,7 +87,7 @@ export default function QuoteForm() {
         window.scrollTo({ top: 0 })
         setTimeout(() => setSuccess(false), 8000)
       } else {
-        setSendError("L'envoi a échoué. Réessayez ou écrivez-nous à contact.clearout@gmail.com.")
+        setSendError("L'envoi a échoué. Réessayez ou écrivez-nous à contact.issadebarras@gmail.com.")
       }
     } catch {
       setSendError('Connexion impossible. Vérifiez votre réseau et réessayez.')
