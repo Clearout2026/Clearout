@@ -2,139 +2,157 @@
 
 import { useState } from 'react'
 
+type FormFields = {
+  name: string
+  email: string
+  phone: string
+  service: string
+  description: string
+}
+
+type Errors = Partial<Record<keyof FormFields | 'photos' | 'consent', string>>
+
+const EMPTY: FormFields = { name: '', email: '', phone: '', service: '', description: '' }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const MAX_PHOTOS = 10
+const MAX_PHOTO_MB = 10
+
 export default function QuoteForm() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
-  const [errors, setErrors] = useState<{[key: string]: string}>({})
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    description: ''
-  })
+  const [sendError, setSendError] = useState('')
+  const [errors, setErrors] = useState<Errors>({})
+  const [formData, setFormData] = useState<FormFields>(EMPTY)
   const [files, setFiles] = useState<File[]>([])
+  const [consent, setConsent] = useState(false)
+  const [honeypot, setHoneypot] = useState('') // champ piège anti-spam: caché, doit rester vide
 
-  const validateForm = () => {
-    const newErrors: {[key: string]: string} = {}
-    if (!formData.name.trim()) newErrors.name = 'Nom requis'
-    if (!formData.email.trim()) newErrors.email = 'Email requis'
-    if (!formData.phone.trim()) newErrors.phone = 'Téléphone requis'
-    if (!formData.service) newErrors.service = 'Service requis'
-    if (!formData.description.trim()) newErrors.description = 'Description requise'
-    if (files.length === 0) newErrors.photos = 'Au moins une photo requise'
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleChange = (e: any) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files || [])
+    setFiles(selected)
   }
 
-  const handleFileChange = (e: any) => {
-    setFiles(Array.from(e.target.files || []))
+  const validate = () => {
+    const next: Errors = {}
+    if (!formData.name.trim()) next.name = 'Nom requis'
+    if (!formData.email.trim()) next.email = 'Email requis'
+    else if (!EMAIL_RE.test(formData.email.trim())) next.email = 'Adresse email invalide'
+    if (!formData.phone.trim()) next.phone = 'Téléphone requis'
+    else if (formData.phone.replace(/\D/g, '').length < 9) next.phone = 'Numéro de téléphone invalide'
+    if (!formData.service) next.service = 'Service requis'
+    if (!formData.description.trim()) next.description = 'Description requise'
+    if (files.length === 0) next.photos = 'Au moins une photo requise'
+    else if (files.length > MAX_PHOTOS) next.photos = `Maximum ${MAX_PHOTOS} photos`
+    else if (files.some(f => f.size > MAX_PHOTO_MB * 1024 * 1024)) next.photos = `Chaque photo doit faire moins de ${MAX_PHOTO_MB} Mo`
+    if (!consent) next.consent = 'Veuillez accepter la politique de confidentialité'
+    setErrors(next)
+    return Object.keys(next).length === 0
   }
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-
-    if (!validateForm()) return
+    setSendError('')
+    if (honeypot) return // bot détecté: on fait semblant que tout va bien
+    if (!validate()) return
 
     setLoading(true)
-
     try {
-      const formDataToSend = new FormData()
-      Object.keys(formData).forEach(key => {
-        formDataToSend.append(key, formData[key as keyof typeof formData])
-      })
-
-      files.forEach((file, index) => {
-        formDataToSend.append(`photo_${index}`, file)
-      })
+      const body = new FormData()
+      Object.entries(formData).forEach(([key, value]) => body.append(key, value))
+      body.append('consent', 'oui')
+      files.forEach((file, index) => body.append(`photo_${index}`, file))
 
       const response = await fetch('https://formspree.io/f/mjyvrdez', {
         method: 'POST',
-        body: formDataToSend
+        headers: { Accept: 'application/json' },
+        body,
       })
 
       if (response.ok) {
         setSuccess(true)
-        setFormData({ name: '', email: '', phone: '', service: '', description: '' })
+        setFormData(EMPTY)
         setFiles([])
+        setConsent(false)
         setErrors({})
-        setTimeout(() => setSuccess(false), 5000)
+        window.scrollTo({ top: 0 })
+        setTimeout(() => setSuccess(false), 8000)
       } else {
-        console.error('Form submission failed:', response.status)
+        setSendError("L'envoi a échoué. Réessayez ou écrivez-nous à contact.clearout@gmail.com.")
       }
-    } catch (error) {
-      console.error('Error:', error)
+    } catch {
+      setSendError('Connexion impossible. Vérifiez votre réseau et réessayez.')
     } finally {
       setLoading(false)
     }
   }
 
+  const fieldClass = (key: keyof Errors) =>
+    `w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${
+      errors[key] ? 'border-red-600 focus:border-red-700' : 'border-gray-300 focus:border-green-700'
+    }`
+
+  const ErrorText = ({ k }: { k: keyof Errors }) =>
+    errors[k] ? (
+      <p role="alert" className="text-red-700 text-sm font-semibold mt-1">⚠️ {errors[k]}</p>
+    ) : null
+
   return (
-    <section id="quote" className="bg-gradient-to-r from-green-600 to-teal-600 text-white py-20 px-6">
+    <section id="quote" className="bg-gradient-to-r from-green-700 to-teal-700 text-white py-20 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold mb-4">Obtenez votre devis gratuit</h2>
-          <p className="text-green-100">Envoyez votre demande, recevez notre proposition dans les 24h</p>
+          <p className="text-green-50">Envoyez votre demande, recevez notre proposition dans les 24h</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white text-gray-900 p-8 rounded-xl max-w-md mx-auto shadow-2xl">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="bg-white text-gray-900 p-6 md:p-8 rounded-xl max-w-md mx-auto shadow-2xl"
+        >
           {success && (
-            <div className="mb-4 p-4 bg-green-100 text-green-700 rounded-lg font-semibold">
-              ✓ Votre demande a été envoyée avec succès! Nous vous contacterons dans les 24h.
+            <div role="status" className="mb-4 p-4 bg-green-100 text-green-800 rounded-lg font-semibold">
+              ✓ Votre demande a été envoyée. Nous vous contacterons dans les 24h.
+            </div>
+          )}
+          {sendError && (
+            <div role="alert" className="mb-4 p-4 bg-red-100 text-red-800 rounded-lg font-semibold">
+              {sendError}
             </div>
           )}
 
-          <div className="mb-4">
-            <label className="block mb-2 font-semibold text-gray-800">Nom complet</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${errors.name ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
-            />
-            {errors.name && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.name}</p>}
+          {/* Champ piège anti-spam: invisible pour les humains */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+            <label>
+              Ne pas remplir
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
+            </label>
           </div>
 
           <div className="mb-4">
-            <label className="block mb-2 font-semibold text-gray-800">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${errors.email ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
-            />
-            {errors.email && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.email}</p>}
+            <label htmlFor="name" className="block mb-2 font-semibold text-gray-800">Nom complet</label>
+            <input id="name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className={fieldClass('name')} />
+            <ErrorText k="name" />
           </div>
 
           <div className="mb-4">
-            <label className="block mb-2 font-semibold text-gray-800">Téléphone</label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${errors.phone ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
-            />
-            {errors.phone && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.phone}</p>}
+            <label htmlFor="email" className="block mb-2 font-semibold text-gray-800">Email</label>
+            <input id="email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={fieldClass('email')} />
+            <ErrorText k="email" />
           </div>
 
           <div className="mb-4">
-            <label className="block mb-2 font-semibold text-gray-800">Type de débarras</label>
-            <select
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${errors.service ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
-            >
+            <label htmlFor="phone" className="block mb-2 font-semibold text-gray-800">Téléphone</label>
+            <input id="phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={fieldClass('phone')} />
+            <ErrorText k="phone" />
+          </div>
+
+          <div className="mb-4">
+            <label htmlFor="service" className="block mb-2 font-semibold text-gray-800">Type de débarras</label>
+            <select id="service" name="service" value={formData.service} onChange={handleChange} className={fieldClass('service')}>
               <option value="">Sélectionnez un service...</option>
               <option value="meubles">Meubles & Encombrants</option>
               <option value="caves">Caves & Greniers</option>
@@ -143,43 +161,58 @@ export default function QuoteForm() {
               <option value="recyclables">Recyclables</option>
               <option value="entreprise">Services entreprises</option>
             </select>
-            {errors.service && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.service}</p>}
+            <ErrorText k="service" />
           </div>
 
           <div className="mb-6">
-            <label className="block mb-2 font-semibold text-gray-800">Description</label>
-
+            <label htmlFor="description" className="block mb-2 font-semibold text-gray-800">Description</label>
             <textarea
+              id="description"
               name="description"
               value={formData.description}
               onChange={handleChange}
               placeholder="Décrivez précisément ce que vous souhaitez débarrasser..."
-              className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none min-h-20 mb-3 ${errors.description ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
+              className={`${fieldClass('description')} min-h-20`}
             />
-            {errors.description && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.description}</p>}
+            <ErrorText k="description" />
 
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2 mt-3">Joindre vos photos</label>
+            <label htmlFor="photos" className="block text-sm font-semibold text-gray-700 mb-2 mt-3">Joindre vos photos</label>
+            <input
+              id="photos"
+              type="file"
+              multiple
+              accept="image/*"
+              onChange={handleFileChange}
+              className={fieldClass('photos')}
+            />
+            <p className="text-xs text-gray-600 mt-1">Jusqu'à {MAX_PHOTOS} photos, {MAX_PHOTO_MB} Mo max. chacune.</p>
+            <ErrorText k="photos" />
+            {files.length > 0 && !errors.photos && (
+              <p className="text-sm text-green-800 mt-2 font-semibold">✓ {files.length} photo(s) sélectionnée(s)</p>
+            )}
+          </div>
+
+          <div className="mb-6">
+            <label className="flex gap-3 items-start text-sm text-gray-800">
               <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handleFileChange}
-                className={`w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${errors.photos ? 'border-red-500 focus:border-red-600' : 'border-gray-300 focus:border-green-600'}`}
+                type="checkbox"
+                checked={consent}
+                onChange={e => setConsent(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-green-700"
               />
-              {errors.photos && <p className="text-red-600 text-sm font-semibold mt-1">⚠️ {errors.photos}</p>}
-              {files.length > 0 && (
-                <p className="text-sm text-green-600 mt-2 font-semibold">✓ {files.length} photo(s) sélectionnée(s)</p>
-              )}
-            </div>
+              <span>
+                J'ai lu la <a href="/privacy" className="underline font-semibold text-green-800">politique de confidentialité</a> et j'accepte que mes données soient utilisées pour traiter ma demande.
+              </span>
+            </label>
+            <ErrorText k="consent" />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 disabled:opacity-50 transition"
+            className="w-full bg-green-700 text-white py-3 rounded-lg font-bold hover:bg-green-800 disabled:opacity-60 transition"
           >
-            {loading ? 'Envoi...' : 'Envoyer ma demande'}
+            {loading ? 'Envoi en cours...' : 'Envoyer ma demande'}
           </button>
         </form>
       </div>

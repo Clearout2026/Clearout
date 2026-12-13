@@ -34,7 +34,7 @@ export default function Process() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step) => (
             <div key={step.number} className="bg-white p-8 rounded-lg shadow-sm hover:shadow-md hover:translate-y-[-4px] transition">
-              <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 mx-auto">
+              <div className="w-12 h-12 bg-green-700 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 mx-auto">
                 {step.number}
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2 text-center">{step.title}</h3>

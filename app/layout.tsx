@@ -1,10 +1,48 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import CookieBanner from '@/components/CookieBanner'
+
+const SITE_URL = 'https://clearout-ch.netlify.app'
+const TITLE = 'ClearOut - Débarras & Nettoyage à Fribourg'
+const DESCRIPTION =
+  'Débarras de caves, greniers, appartements et meubles à Fribourg. Nettoyage inclus, tri écologique et devis gratuit sous 24h.'
 
 export const metadata: Metadata = {
-  title: 'ClearOut - Débarras & Nettoyage Professionnel',
-  description: 'Service professionnel de débarras en Suisse romande',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: '%s | ClearOut',
+  },
+  description: DESCRIPTION,
+  applicationName: 'ClearOut',
+  keywords: ['débarras Fribourg', 'nettoyage cave Fribourg', 'débarras appartement Suisse romande', 'évacuation meubles Fribourg', 'débarras écologique'],
+  authors: [{ name: 'ClearOut Sàrl' }],
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'fr_CH',
+    url: SITE_URL,
+    siteName: 'ClearOut',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: TITLE }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og-image.png'],
+  },
 }
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#15803d',
+}
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function RootLayout({
   children,
@@ -12,9 +50,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr">
+    <html lang="fr-CH">
       <body className="bg-white text-gray-900">
         {children}
+        <CookieBanner gaId={GA_ID} />
       </body>
     </html>
   )

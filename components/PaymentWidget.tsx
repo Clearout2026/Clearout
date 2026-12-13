@@ -27,7 +27,7 @@ export default function PaymentWidget() {
             navigator.clipboard.writeText(iban)
             alert('IBAN copié!')
           }}
-          className="mt-4 w-full bg-green-600 text-white py-2 rounded-lg font-bold hover:bg-green-700 text-sm transition shadow-md"
+          className="mt-4 w-full bg-green-700 text-white py-2 rounded-lg font-bold hover:bg-green-800 text-sm transition shadow-md"
         >
           Copier l'IBAN
         </button>

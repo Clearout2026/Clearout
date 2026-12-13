@@ -56,7 +56,7 @@ export default function Privacy() {
 
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Cookies</h2>
-            <p>Ce site n'utilise pas de cookies de suivi. Aucune donnée n'est collectée via les cookies.</p>
+            <p>Le site n'utilise aucun cookie tant que vous ne l'autorisez pas. Si vous acceptez le bandeau, un outil de mesure d'audience anonyme (adresse IP anonymisée) est activé. Vous pouvez refuser à tout moment en effaçant les données de votre navigateur pour ce site.</p>
           </section>
 
           <section>
@@ -64,11 +64,11 @@ export default function Privacy() {
             <p>Pour toute question sur vos données, écrivez à: <strong>contact.clearout@gmail.com</strong></p>
           </section>
 
-          <p className="text-sm text-gray-500 mt-8">Dernière mise à jour: Septembre 2026</p>
+          <p className="text-sm text-gray-500 mt-8">Dernière mise à jour: décembre 2026</p>
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-200">
-          <a href="/" className="text-green-600 hover:text-green-700 font-semibold">← Retour à l'accueil</a>
+          <a href="/" className="text-green-700 hover:text-green-700 font-semibold">← Retour à l'accueil</a>
         </div>
       </div>
     </div>

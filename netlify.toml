@@ -7,7 +7,13 @@ functions = "app/api"
 NODE_VERSION = "20"
 NEXT_PUBLIC_IBAN = "CH89370400440532013000"
 
-[[redirects]]
-from = "/*"
-to = "/index.html"
-status = 200
+# HTTPS: Netlify redirige déjà http -> https sur *.netlify.app.
+# Le header HSTS indique aux navigateurs de n'utiliser que HTTPS.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

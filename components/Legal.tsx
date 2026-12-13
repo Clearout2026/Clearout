@@ -37,7 +37,7 @@ export default function Legal() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-200">
-          <a href="/" className="text-green-600 hover:text-green-700 font-semibold">← Retour à l'accueil</a>
+          <a href="/" className="text-green-700 hover:text-green-700 font-semibold">← Retour à l'accueil</a>
         </div>
       </div>
     </div>

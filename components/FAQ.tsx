@@ -44,7 +44,7 @@ export default function FAQ() {
             <div key={i} className="bg-white border-2 border-green-300 rounded-xl p-6 shadow-md hover:shadow-lg transition">
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex justify-between items-center py-2 text-lg font-bold text-gray-900 hover:text-green-600 transition"
+                className="w-full flex justify-between items-center py-2 text-lg font-bold text-gray-900 hover:text-green-800 transition"
               >
                 {faq.question}
                 <span className={`text-2xl transition-transform ${openIndex === i ? 'rotate-180' : ''}`}>+</span>
