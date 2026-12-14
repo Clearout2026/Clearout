@@ -9,6 +9,7 @@ type FormFields = {
   address: string
   npa: string
   localite: string
+  ascenseur: string
   service: string
   jour: string
   moment: string
@@ -17,11 +18,12 @@ type FormFields = {
 
 type Errors = Partial<Record<keyof FormFields | 'photos' | 'consent', string>>
 
-const EMPTY: FormFields = { name: '', email: '', phone: '', address: '', npa: '', localite: '', service: '', jour: '', moment: '', description: '' }
+const EMPTY: FormFields = { name: '', email: '', phone: '', address: '', npa: '', localite: '', ascenseur: '', service: '', jour: '', moment: '', description: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX_PHOTOS = 10
 const MAX_PHOTO_MB = 10
 const MOMENTS = ['Matin', 'Midi', 'Soir']
+const ASCENSEUR = ['Oui', 'Non', 'Rez-de-chaussée']
 
 // Date du jour au format AAAA-MM-JJ (heure locale), pour bloquer les dates passées
 const todayISO = () => {
@@ -62,6 +64,7 @@ export default function QuoteForm() {
     if (!formData.address.trim()) next.address = 'Adresse requise'
     if (!/^\d{4}$/.test(formData.npa.trim())) next.npa = '4 chiffres requis'
     if (!formData.localite.trim()) next.localite = 'Localité requise'
+    if (!formData.ascenseur) next.ascenseur = 'Indiquez s\'il y a un ascenseur'
     if (!formData.service) next.service = 'Service requis'
     if (!formData.jour) next.jour = 'Choisissez un jour'
     else if (formData.jour < todayISO()) next.jour = 'Ce jour est déjà passé'
@@ -117,6 +120,13 @@ export default function QuoteForm() {
   const fieldClass = (key: keyof Errors) =>
     `w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${
       errors[key] ? 'border-red-600 focus:border-red-700' : 'border-gray-300 focus:border-green-700'
+    }`
+
+  const choiceClass = (key: 'moment' | 'ascenseur', value: string) =>
+    `cursor-pointer text-center py-2 px-1 rounded-lg border-2 font-semibold text-sm focus-within:ring-2 focus-within:ring-green-500 focus-within:ring-offset-1 ${
+      formData[key] === value
+        ? 'bg-green-700 border-green-700 text-white'
+        : errors[key] ? 'border-red-600 text-gray-800' : 'border-gray-300 text-gray-800 hover:border-green-700'
     }`
 
   const ErrorText = ({ k }: { k: keyof Errors }) =>
@@ -194,6 +204,19 @@ export default function QuoteForm() {
           </div>
 
           <div className="mb-4">
+            <p id="ascenseur-label" className="block mb-2 font-semibold text-gray-800">Ascenseur</p>
+            <div role="radiogroup" aria-labelledby="ascenseur-label" className="grid grid-cols-3 gap-2">
+              {ASCENSEUR.map(a => (
+                <label key={a} className={choiceClass('ascenseur', a)}>
+                  <input type="radio" name="ascenseur" value={a} checked={formData.ascenseur === a} onChange={handleChange} className="sr-only" />
+                  {a}
+                </label>
+              ))}
+            </div>
+            <ErrorText k="ascenseur" />
+          </div>
+
+          <div className="mb-4">
             <label htmlFor="service" className="block mb-2 font-semibold text-gray-800">Type de débarras</label>
             <select id="service" name="service" value={formData.service} onChange={handleChange} className={fieldClass('service')}>
               <option value="">Sélectionnez un service...</option>
@@ -217,11 +240,7 @@ export default function QuoteForm() {
               {MOMENTS.map(m => (
                 <label
                   key={m}
-                  className={`cursor-pointer text-center py-2 rounded-lg border-2 font-semibold focus-within:ring-2 focus-within:ring-green-500 focus-within:ring-offset-1 ${
-                    formData.moment === m
-                      ? 'bg-green-700 border-green-700 text-white'
-                      : errors.moment ? 'border-red-600 text-gray-800' : 'border-gray-300 text-gray-800 hover:border-green-700'
-                  }`}
+                  className={choiceClass('moment', m)}
                 >
                   <input type="radio" name="moment" value={m} checked={formData.moment === m} onChange={handleChange} className="sr-only" />
                   {m}
