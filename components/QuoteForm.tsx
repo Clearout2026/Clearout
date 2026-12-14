@@ -10,15 +10,28 @@ type FormFields = {
   npa: string
   localite: string
   service: string
+  jour: string
+  moment: string
   description: string
 }
 
 type Errors = Partial<Record<keyof FormFields | 'photos' | 'consent', string>>
 
-const EMPTY: FormFields = { name: '', email: '', phone: '', address: '', npa: '', localite: '', service: '', description: '' }
+const EMPTY: FormFields = { name: '', email: '', phone: '', address: '', npa: '', localite: '', service: '', jour: '', moment: '', description: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX_PHOTOS = 10
 const MAX_PHOTO_MB = 10
+const MOMENTS = ['Matin', 'Midi', 'Soir']
+
+// Date du jour au format AAAA-MM-JJ (heure locale), pour bloquer les dates passées
+const todayISO = () => {
+  const d = new Date()
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+}
+
+// "2026-12-21" -> "lundi 21 décembre 2026" pour un email lisible
+const formatJour = (iso: string) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 
 export default function QuoteForm() {
   const [loading, setLoading] = useState(false)
@@ -50,6 +63,9 @@ export default function QuoteForm() {
     if (!/^\d{4}$/.test(formData.npa.trim())) next.npa = '4 chiffres requis'
     if (!formData.localite.trim()) next.localite = 'Localité requise'
     if (!formData.service) next.service = 'Service requis'
+    if (!formData.jour) next.jour = 'Choisissez un jour'
+    else if (formData.jour < todayISO()) next.jour = 'Ce jour est déjà passé'
+    if (!formData.moment) next.moment = 'Choisissez un moment'
     if (!formData.description.trim()) next.description = 'Description requise'
     if (files.length === 0) next.photos = 'Au moins une photo requise'
     else if (files.length > MAX_PHOTOS) next.photos = `Maximum ${MAX_PHOTOS} photos`
@@ -68,7 +84,9 @@ export default function QuoteForm() {
     setLoading(true)
     try {
       const body = new FormData()
-      Object.entries(formData).forEach(([key, value]) => body.append(key, value))
+      Object.entries(formData).forEach(([key, value]) =>
+        body.append(key, key === 'jour' ? formatJour(value) : value)
+      )
       body.append('consent', 'oui')
       files.forEach((file, index) => body.append(`photo_${index}`, file))
 
@@ -188,6 +206,31 @@ export default function QuoteForm() {
             </select>
             <ErrorText k="service" />
           </div>
+
+          <fieldset className="mb-4">
+            <legend className="block mb-2 font-semibold text-gray-800">Disponibilité souhaitée</legend>
+            <label htmlFor="jour" className="block mb-1 text-sm text-gray-700">Jour</label>
+            <input id="jour" type="date" name="jour" min={todayISO()} value={formData.jour} onChange={handleChange} className={fieldClass('jour')} />
+            <ErrorText k="jour" />
+            <p id="moment-label" className="mt-3 mb-1 text-sm text-gray-700">Moment de la journée</p>
+            <div role="radiogroup" aria-labelledby="moment-label" className="grid grid-cols-3 gap-2">
+              {MOMENTS.map(m => (
+                <label
+                  key={m}
+                  className={`cursor-pointer text-center py-2 rounded-lg border-2 font-semibold focus-within:ring-2 focus-within:ring-green-500 focus-within:ring-offset-1 ${
+                    formData.moment === m
+                      ? 'bg-green-700 border-green-700 text-white'
+                      : errors.moment ? 'border-red-600 text-gray-800' : 'border-gray-300 text-gray-800 hover:border-green-700'
+                  }`}
+                >
+                  <input type="radio" name="moment" value={m} checked={formData.moment === m} onChange={handleChange} className="sr-only" />
+                  {m}
+                </label>
+              ))}
+            </div>
+            <ErrorText k="moment" />
+            <p className="text-xs text-gray-600 mt-2">Nous vous appelons ensuite pour confirmer.</p>
+          </fieldset>
 
           <div className="mb-6">
             <label htmlFor="description" className="block mb-2 font-semibold text-gray-800">Description</label>
