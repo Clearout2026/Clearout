@@ -19,7 +19,7 @@ export default function Footer() {
           </div>
           <div>
             <h4 className="font-bold mb-4">Contact</h4>
-            <a href="tel:+41779604412" className="text-gray-300 hover:text-white text-sm block mb-2">+41 77 960 44 12</a>
+            <a href="tel:+41779060543" className="text-gray-300 hover:text-white text-sm block mb-2">+41 77 906 05 43</a>
             <a href="mailto:contact.issadebarras@gmail.com" className="text-gray-300 hover:text-white text-sm block mb-2">contact.issadebarras@gmail.com</a>
             <span className="text-gray-300 text-sm block">Fribourg</span>
           </div>
