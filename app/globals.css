@@ -42,3 +42,9 @@ body {
   background: var(--color-bg-white);
   line-height: 1.6;
 }
+
+/* Focus clavier toujours visible */
+:focus-visible {
+  outline: 3px solid #15803d;
+  outline-offset: 2px;
+}

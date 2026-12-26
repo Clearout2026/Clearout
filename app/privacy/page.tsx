@@ -6,7 +6,9 @@ export default function PrivacyPage() {
   return (
     <>
       <Header />
-      <Privacy />
+      <main id="contenu">
+        <Privacy />
+      </main>
       <Footer />
     </>
   )

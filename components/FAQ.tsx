@@ -43,14 +43,18 @@ export default function FAQ() {
           {faqs.map((faq, i) => (
             <div key={i} className="bg-white border-2 border-green-300 rounded-xl p-6 shadow-md hover:shadow-lg transition">
               <button
+                type="button"
+                id={`faq-q-${i}`}
+                aria-expanded={openIndex === i}
+                aria-controls={`faq-a-${i}`}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex justify-between items-center py-2 text-lg font-bold text-gray-900 hover:text-green-800 transition"
               >
                 {faq.question}
-                <span className={`text-2xl transition-transform ${openIndex === i ? 'rotate-180' : ''}`}>+</span>
+                <span aria-hidden="true" className={`text-2xl transition-transform ${openIndex === i ? 'rotate-180' : ''}`}>+</span>
               </button>
               {openIndex === i && (
-                <div className="pb-2 text-gray-700 border-t-2 border-green-200 mt-4 pt-4">
+                <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className="pb-2 text-gray-700 border-t-2 border-green-200 mt-4 pt-4">
                   {faq.answer}
                 </div>
               )}

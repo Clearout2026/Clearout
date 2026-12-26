@@ -6,7 +6,9 @@ export default function LegalPage() {
   return (
     <>
       <Header />
-      <Legal />
+      <main id="contenu">
+        <Legal />
+      </main>
       <Footer />
     </>
   )

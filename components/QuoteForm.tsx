@@ -118,7 +118,7 @@ export default function QuoteForm() {
   }
 
   const fieldClass = (key: keyof Errors) =>
-    `w-full px-4 py-2 border-2 rounded-lg focus:outline-none ${
+    `w-full px-4 py-2 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1 ${
       errors[key] ? 'border-red-600 focus:border-red-700' : 'border-gray-300 focus:border-green-700'
     }`
 
@@ -131,7 +131,7 @@ export default function QuoteForm() {
 
   const ErrorText = ({ k }: { k: keyof Errors }) =>
     errors[k] ? (
-      <p role="alert" className="text-red-700 text-sm font-semibold mt-1">⚠️ {errors[k]}</p>
+      <p id={`err-${k}`} role="alert" className="text-red-700 text-sm font-semibold mt-1">⚠️ {errors[k]}</p>
     ) : null
 
   return (
@@ -168,37 +168,37 @@ export default function QuoteForm() {
 
           <div className="mb-4">
             <label htmlFor="name" className="block mb-2 font-semibold text-gray-800">Nom complet</label>
-            <input id="name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className={fieldClass('name')} />
+            <input id="name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className={fieldClass('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'err-name' : undefined} />
             <ErrorText k="name" />
           </div>
 
           <div className="mb-4">
             <label htmlFor="email" className="block mb-2 font-semibold text-gray-800">Email</label>
-            <input id="email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={fieldClass('email')} />
+            <input id="email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={fieldClass('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'err-email' : undefined} />
             <ErrorText k="email" />
           </div>
 
           <div className="mb-4">
             <label htmlFor="phone" className="block mb-2 font-semibold text-gray-800">Téléphone</label>
-            <input id="phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={fieldClass('phone')} />
+            <input id="phone" type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={fieldClass('phone')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'err-phone' : undefined} />
             <ErrorText k="phone" />
           </div>
 
           <div className="mb-4">
             <label htmlFor="address" className="block mb-2 font-semibold text-gray-800">Adresse</label>
-            <input id="address" type="text" name="address" autoComplete="street-address" placeholder="Rue et numéro" value={formData.address} onChange={handleChange} className={fieldClass('address')} />
+            <input id="address" type="text" name="address" autoComplete="street-address" placeholder="Rue et numéro" value={formData.address} onChange={handleChange} className={fieldClass('address')} aria-invalid={!!errors.address} aria-describedby={errors.address ? 'err-address' : undefined} />
             <ErrorText k="address" />
           </div>
 
           <div className="mb-4 grid grid-cols-3 gap-3">
             <div>
               <label htmlFor="npa" className="block mb-2 font-semibold text-gray-800">NPA</label>
-              <input id="npa" type="text" name="npa" inputMode="numeric" autoComplete="postal-code" maxLength={4} placeholder="1700" value={formData.npa} onChange={handleChange} className={fieldClass('npa')} />
+              <input id="npa" type="text" name="npa" inputMode="numeric" autoComplete="postal-code" maxLength={4} placeholder="1700" value={formData.npa} onChange={handleChange} className={fieldClass('npa')} aria-invalid={!!errors.npa} aria-describedby={errors.npa ? 'err-npa' : undefined} />
               <ErrorText k="npa" />
             </div>
             <div className="col-span-2">
               <label htmlFor="localite" className="block mb-2 font-semibold text-gray-800">Localité</label>
-              <input id="localite" type="text" name="localite" autoComplete="address-level2" placeholder="Fribourg" value={formData.localite} onChange={handleChange} className={fieldClass('localite')} />
+              <input id="localite" type="text" name="localite" autoComplete="address-level2" placeholder="Fribourg" value={formData.localite} onChange={handleChange} className={fieldClass('localite')} aria-invalid={!!errors.localite} aria-describedby={errors.localite ? 'err-localite' : undefined} />
               <ErrorText k="localite" />
             </div>
           </div>
@@ -218,7 +218,7 @@ export default function QuoteForm() {
 
           <div className="mb-4">
             <label htmlFor="service" className="block mb-2 font-semibold text-gray-800">Type de débarras</label>
-            <select id="service" name="service" value={formData.service} onChange={handleChange} className={fieldClass('service')}>
+            <select id="service" name="service" value={formData.service} onChange={handleChange} className={fieldClass('service')} aria-invalid={!!errors.service} aria-describedby={errors.service ? 'err-service' : undefined}>
               <option value="">Sélectionnez un service...</option>
               <option value="meubles">Meubles & Encombrants</option>
               <option value="caves">Caves & Greniers</option>
@@ -233,7 +233,7 @@ export default function QuoteForm() {
           <fieldset className="mb-4">
             <legend className="block mb-2 font-semibold text-gray-800">Disponibilité souhaitée</legend>
             <label htmlFor="jour" className="block mb-1 text-sm text-gray-700">Jour</label>
-            <input id="jour" type="date" name="jour" min={todayISO()} value={formData.jour} onChange={handleChange} className={fieldClass('jour')} />
+            <input id="jour" type="date" name="jour" min={todayISO()} value={formData.jour} onChange={handleChange} className={fieldClass('jour')} aria-invalid={!!errors.jour} aria-describedby={errors.jour ? 'err-jour' : undefined} />
             <ErrorText k="jour" />
             <p id="moment-label" className="mt-3 mb-1 text-sm text-gray-700">Moment de la journée</p>
             <div role="radiogroup" aria-labelledby="moment-label" className="grid grid-cols-3 gap-2">
@@ -270,7 +270,7 @@ export default function QuoteForm() {
               multiple
               accept="image/*"
               onChange={handleFileChange}
-              className={fieldClass('photos')}
+              className={fieldClass('photos')} aria-invalid={!!errors.photos} aria-describedby={errors.photos ? 'err-photos' : undefined}
             />
             <p className="text-xs text-gray-600 mt-1">Jusqu'à {MAX_PHOTOS} photos, {MAX_PHOTO_MB} Mo max. chacune.</p>
             <ErrorText k="photos" />

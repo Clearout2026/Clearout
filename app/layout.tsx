@@ -52,6 +52,9 @@ export default function RootLayout({
   return (
     <html lang="fr-CH">
       <body className="bg-white text-gray-900">
+        <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-green-800 focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">
+          Aller au contenu
+        </a>
         {children}
         <CookieBanner gaId={GA_ID} />
       </body>

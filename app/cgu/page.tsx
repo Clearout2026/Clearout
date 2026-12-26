@@ -11,7 +11,7 @@ export default function CGU() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gray-50 py-20 px-6">
+      <main id="contenu" className="min-h-screen bg-gray-50 py-20 px-6">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl font-bold text-gray-900 mb-8">Conditions générales</h1>
           <div className="space-y-8 text-gray-700">

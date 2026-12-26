@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
@@ -14,12 +11,14 @@ export default function Home() {
   return (
     <>
       <Header />
+      <main id="contenu">
       <Hero />
       <About />
       <Process />
       <Services />
       <QuoteForm />
       <FAQ />
+      </main>
       <Footer />
     </>
   )
